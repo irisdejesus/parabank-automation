@@ -37,4 +37,15 @@ test.describe('Registration', () => {
 
     await expect(registerPage.errorMessage.first()).toBeVisible();
   });
+
+  test('shows validation error when password and confirm password mismatch', async ({ page }) => {
+    const registerPage = new RegisterPage(page);
+    await registerPage.goto();
+
+    // Only fill first name, leave everything else blank, submit
+    await registerPage.password.fill('TestPass123!');
+    await registerPage.confirmPassword.fill('TestPass');
+    await registerPage.registerButton.click();
+    await expect(page.locator('[id="repeatedPassword.errors"]')).toContainText('Passwords did not match.');
+  });
 });
